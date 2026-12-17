@@ -1,6 +1,6 @@
-# Spectrum
+# Cloudeko OpenFGA
 
-Spectrum is the OpenFGA service for Vert.x. It serves OpenFGA's gRPC API, `openfga.v1.OpenFGAService`, from the
+Cloudeko OpenFGA is the OpenFGA service for Vert.x. It serves OpenFGA's gRPC API, `openfga.v1.OpenFGAService`, from the
 tables of your own PostgreSQL, MariaDB, SQL Server or SQLite database. It follows the code and the behavior of
 [OpenFGA](https://github.com/openfga/openfga): the same checks, lists, validation rules and limits.
 
@@ -14,16 +14,16 @@ fga.check(CheckRequest.newBuilder().setStoreId(store).setTupleKey(CheckRequestTu
     .onSuccess(response -> System.out.println(response.getAllowed()));
 ```
 
-## When to use Spectrum
+## When to use Cloudeko OpenFGA
 
-Spectrum is not a replacement for an OpenFGA server. Use it for:
+Cloudeko OpenFGA is not a replacement for an OpenFGA server. Use it for:
 
 - **Tests:** run OpenFGA's API in process, against the database of the test, with no server to start.
 - **Small applications:** serve authorization from the database that the application already has, in the same
   Vert.x instance.
 
 An OpenFGA server caches checks, plans its queries, scales on its own and serves the HTTP API of the OpenFGA SDKs.
-Spectrum does none of that. Because both serve the same gRPC API, an application can move to a standalone OpenFGA
+Cloudeko OpenFGA does none of that. Because both serve the same gRPC API, an application can move to a standalone OpenFGA
 server when it needs one: point the client at the server, and move the data. For more information, refer to
 [Switch to an OpenFGA server](docs/how-to/switch-to-an-openfga-server.md).
 
@@ -42,15 +42,15 @@ server when it needs one: point the client at the server, and move the data. For
 
 ## Get started
 
-To serve the service and check your first relation, refer to [Get started](docs/get-started.md). Spectrum requires
-Java 25 and Vert.x 5. It is the Java module `dev.horizon.spectrum`.
+To serve the service and check your first relation, refer to [Get started](docs/get-started.md). Cloudeko OpenFGA requires
+Java 25 and Vert.x 5. It is the Java module `dev.cloudeko.openfga`.
 
 <!-- x-release-please-start-version -->
 ```xml
 <dependency>
-  <groupId>dev.horizon</groupId>
-  <artifactId>spectrum</artifactId>
-  <version>0.3.1-SNAPSHOT</version>
+  <groupId>dev.cloudeko</groupId>
+  <artifactId>cloudeko-openfga</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 <!-- x-release-please-end -->
@@ -58,14 +58,14 @@ Java 25 and Vert.x 5. It is the Java module `dev.horizon.spectrum`.
 ## Documentation
 
 - **Get started:** [Get started](docs/get-started.md)
-- **Concepts:** [How Spectrum follows OpenFGA](docs/concepts/how-spectrum-follows-openfga.md),
+- **Concepts:** [How Cloudeko OpenFGA follows OpenFGA](docs/concepts/how-cloudeko-openfga-follows-openfga.md),
   [Conditions](docs/concepts/conditions.md)
 - **How-to:** [Create the tables](docs/how-to/create-the-tables.md),
   [Serve the service](docs/how-to/serve-the-service.md),
   [Switch to an OpenFGA server](docs/how-to/switch-to-an-openfga-server.md)
 - **Reference:** [OpenFGA compatibility](docs/reference/openfga-compatibility.md),
   [Options](docs/reference/options.md), [Tables](docs/reference/tables.md), [Databases](docs/reference/databases.md)
-- **Troubleshooting:** [Troubleshooting Spectrum](docs/troubleshooting.md)
+- **Troubleshooting:** [Troubleshooting Cloudeko OpenFGA](docs/troubleshooting.md)
 
 ## Run the tests
 
@@ -74,7 +74,7 @@ ListObjects, StreamedListObjects and ListUsers. Like OpenFGA's own tests, it run
 written and once with them as contextual tuples. Smaller suites cover the other calls and the limits.
 
 Each suite runs over the event bus against every database. Testcontainers starts PostgreSQL, MariaDB and SQL Server
-in Docker, and SQLite runs in process. The cases of inline `$expression` conditions are skipped, because Spectrum
+in Docker, and SQLite runs in process. The cases of inline `$expression` conditions are skipped, because Cloudeko OpenFGA
 does not have them.
 
 1. Start Docker.
@@ -88,26 +88,26 @@ To test another server version, set its image with a system property:
 
 | Property                        | Default                                      |
 | ------------------------------- | -------------------------------------------- |
-| `spectrum.test.postgres.image`  | `postgres:17-alpine`                         |
-| `spectrum.test.mariadb.image`   | `mariadb:13.0`                               |
-| `spectrum.test.sqlserver.image` | `mcr.microsoft.com/mssql/server:2022-latest` |
+| `cloudeko.openfga.test.postgres.image`  | `postgres:17-alpine`                         |
+| `cloudeko.openfga.test.mariadb.image`   | `mariadb:13.0`                               |
+| `cloudeko.openfga.test.sqlserver.image` | `mcr.microsoft.com/mssql/server:2022-latest` |
 
 For example:
 
 ```sh
-mvn verify -Dspectrum.test.mariadb.image=mariadb:11.4
+mvn verify -Dcloudeko.openfga.test.mariadb.image=mariadb:11.4
 ```
 
 ## Resources
 
-- [OpenFGA](https://github.com/openfga/openfga), whose code and behavior Spectrum follows
+- [OpenFGA](https://github.com/openfga/openfga), whose code and behavior Cloudeko OpenFGA follows
 - [OpenFGA API](https://github.com/openfga/api), the protobuf definitions of the service
 - [Vert.x gRPC](https://vertx.io/docs/vertx-grpc/java/), whose health service is the model of the service
 - [cel-java](https://github.com/google/cel-java), which evaluates the conditions
-- [Leadseal](https://github.com/zZHorizonZz/leadseal), which generates the migrations
-- [Cinder](https://github.com/zZHorizonZz/cinder), which reads and writes the tables through a driver for each
+- [Cloudeko Schema](https://github.com/cloudeko/cloudeko-schema), which generates the migrations
+- [Cloudeko Data](https://github.com/cloudeko/cloudeko-data), which reads and writes the tables through a driver for each
   database
-- [Basepoint](https://github.com/zZHorizonZz/basepoint), which writes the SQL of each database for Cinder
+- [Cloudeko Database](https://github.com/cloudeko/cloudeko-database), which writes the SQL of each database for Cloudeko Data
 
 ## License
 

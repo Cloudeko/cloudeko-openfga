@@ -46,9 +46,9 @@ jobs:
       - name: Verify
         run: >-
           mvn --batch-mode --settings .github/maven-settings.xml --no-transfer-progress verify
-          -Dspectrum.test.postgres.image=${{ matrix.servers.postgres }}
-          -Dspectrum.test.mariadb.image=${{ matrix.servers.mariadb }}
-          -Dspectrum.test.sqlserver.image=${{ matrix.servers.sqlserver }}
+          -Dcloudeko.openfga.test.postgres.image=${{ matrix.servers.postgres }}
+          -Dcloudeko.openfga.test.mariadb.image=${{ matrix.servers.mariadb }}
+          -Dcloudeko.openfga.test.sqlserver.image=${{ matrix.servers.sqlserver }}
         env:
           MAVEN_USERNAME: ${{ github.actor }}
           MAVEN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -72,7 +72,7 @@ jobs:
         if: success() && matrix.servers.name == 'newest'
         with:
           name: jars
-          path: 'target/spectrum*.jar'
+          path: 'target/cloudeko-openfga*.jar'
           if-no-files-found: error
 
   publish-snapshot:

@@ -1,5 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "8d3f34f2c07e7822263c353aa0488b3dc727ddc5",
   "release-type": "maven",
   "bump-minor-pre-major": true,
   "initial-version": "0.1.0",

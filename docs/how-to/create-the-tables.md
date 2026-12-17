@@ -1,13 +1,13 @@
 # Create the tables
 
-Spectrum keeps its data in five tables of your database: `spectrum_store`, `spectrum_authorization_model`,
-`spectrum_tuple`, `spectrum_changelog` and `spectrum_assertion`. The `spectrum` JAR contains the migrations that create
-them, under `spectrum/migration`, one folder per version. [Leadseal](https://github.com/zZHorizonZz/leadseal) generates
-these migrations from the protobuf messages in `spectrum/v1/schema.proto`.
+Cloudeko OpenFGA keeps its data in five tables of your database: `openfga_store`, `openfga_authorization_model`,
+`openfga_tuple`, `openfga_changelog` and `openfga_assertion`. The `cloudeko-openfga` JAR contains the migrations that create
+them, under `cloudeko/openfga/migration`, one folder per version. [Cloudeko Schema](https://github.com/cloudeko/cloudeko-schema) generates
+these migrations from the protobuf messages in `cloudeko/openfga/v1/schema.proto`.
 
 ## Before you begin
 
-- Add `spectrum` to your dependencies. For more information, refer to [Get started](../get-started.md).
+- Add `cloudeko-openfga` to your dependencies. For more information, refer to [Get started](../get-started.md).
 - Add Flyway and the Flyway module of your database, such as `flyway-database-postgresql`.
 
 ## Create the tables with Flyway
@@ -26,39 +26,39 @@ these migrations from the protobuf messages in `spectrum/v1/schema.proto`.
    ```java
    Flyway.configure()
        .dataSource("jdbc:postgresql://localhost:5432/app", "app", "secret")
-       .locations("classpath:spectrum/migration/**/postgresql")
-       .table("spectrum_schema_history")
+       .locations("classpath:cloudeko/openfga/migration/**/postgresql")
+       .table("openfga_schema_history")
        .baselineOnMigrate(true)
        .load()
        .migrate();
    ```
 
-   The separate history table keeps the versions of Spectrum apart from the versions of your migrations. Both use
+   The separate history table keeps the versions of Cloudeko OpenFGA apart from the versions of your migrations. Both use
    timestamps, and Flyway refuses a version that is older than the last one it applied.
 
    `baselineOnMigrate(true)` lets Flyway create that history table in a database that already has tables. The
-   baseline version is `1`, which is older than every migration of Spectrum, so Flyway still applies them all.
+   baseline version is `1`, which is older than every migration of Cloudeko OpenFGA, so Flyway still applies them all.
 
 3. Run the migrations each time that your application starts, before you serve the service. Flyway applies only the
-   migrations that a new version of Spectrum adds.
+   migrations that a new version of Cloudeko OpenFGA adds.
 
 ## Create the tables with another tool
 
-1. Extract the SQL files of your database from the `spectrum` JAR:
+1. Extract the SQL files of your database from the `cloudeko-openfga` JAR:
 
    ```sh
-   unzip -j spectrum-0.1.0-SNAPSHOT.jar 'spectrum/migration/*/postgresql/*.sql' -d migrations
+   unzip -j cloudeko-openfga-0.1.0-SNAPSHOT.jar 'cloudeko/openfga/migration/*/postgresql/*.sql' -d migrations
    ```
 
 2. Add the files to your migration tool in the order of their names. Each name is a version, such as
    `V20261111115453.sql`.
 
 > [!CAUTION]
-> Do not edit the files. A later version of Spectrum adds migrations that expect the tables as these files create
+> Do not edit the files. A later version of Cloudeko OpenFGA adds migrations that expect the tables as these files create
 > them.
 
 > [!NOTE]
-> Every table, primary key and index of Spectrum starts with `spectrum_`, so the tables can share a database with
+> Every table, primary key and index of Cloudeko OpenFGA starts with `openfga_`, so the tables can share a database with
 > the tables of your application.
 
 ## Verify
@@ -66,7 +66,7 @@ these migrations from the protobuf messages in `spectrum/v1/schema.proto`.
 Query the tuple table. It exists and is empty:
 
 ```sql
-SELECT count(*) FROM spectrum_tuple;
+SELECT count(*) FROM openfga_tuple;
 ```
 
 ```txt output

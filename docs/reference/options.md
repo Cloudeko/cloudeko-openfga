@@ -25,7 +25,7 @@ read or change them, and a token works only for the list that gave it. Each `new
 random key, so give every service that serves the same clients the same key:
 
 ```java
-SecretKey key = new SecretKeySpec(Base64.getDecoder().decode(System.getenv("SPECTRUM_PAGE_TOKEN_KEY")), "AES");
+SecretKey key = new SecretKeySpec(Base64.getDecoder().decode(System.getenv("CLOUDEKO_OPENFGA_PAGE_TOKEN_KEY")), "AES");
 OpenFgaServiceOptions options = new OpenFgaServiceOptions().withPageTokenKey(key);
 ```
 

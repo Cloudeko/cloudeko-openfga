@@ -1,7 +1,7 @@
 # Conditions
 
 A condition is a [CEL](https://cel.dev) expression that a tuple can carry. The tuple counts only while the expression
-is true. OpenFGA evaluates conditions with cel-go, and Spectrum evaluates them with
+is true. OpenFGA evaluates conditions with cel-go, and Cloudeko OpenFGA evaluates them with
 [cel-java](https://github.com/google/cel-java), the Java implementation of the same language.
 
 ## How a condition works
@@ -78,5 +78,5 @@ string into an address, such as `ipaddress("10.1.2.3")`.
 - **Expression size:** an expression has at most 512 bytes, as OpenFGA's protos allow.
 - **Evaluation cost:** cel-java has no limit on the cost of an evaluation, as cel-go has. Instead, a comprehension,
   such as `all` or `exists`, runs at most 100 iterations.
-- **Inline conditions:** Spectrum does not have the `$expression` conditions of OpenFGA, whose tuples carry their own
+- **Inline conditions:** Cloudeko OpenFGA does not have the `$expression` conditions of OpenFGA, whose tuples carry their own
   expression.

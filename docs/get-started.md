@@ -11,22 +11,22 @@ an authorization model and a tuple, and check a relation.
 
 ## 1. Add the dependencies
 
-Add Spectrum, the Cinder driver and Vert.x client of your database, and the Vert.x gRPC event bus:
+Add Cloudeko OpenFGA, the Cloudeko Data driver and Vert.x client of your database, and the Vert.x gRPC event bus:
 
 <!-- x-release-please-start-version -->
 ```xml
 <dependency>
-  <groupId>dev.horizon</groupId>
-  <artifactId>spectrum</artifactId>
-  <version>0.3.1-SNAPSHOT</version>
+  <groupId>dev.cloudeko</groupId>
+  <artifactId>cloudeko-openfga</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 <!-- x-release-please-end -->
 
 ```xml
 <dependency>
-  <groupId>dev.horizon</groupId>
-  <artifactId>cinder-database-postgres</artifactId>
+  <groupId>dev.cloudeko</groupId>
+  <artifactId>cloudeko-data-postgres</artifactId>
   <version>0.1.0</version>
 </dependency>
 <dependency>
@@ -41,30 +41,30 @@ Add Spectrum, the Cinder driver and Vert.x client of your database, and the Vert
 </dependency>
 ```
 
-On the module path, Spectrum is the module `dev.horizon.spectrum`. It exports `dev.horizon.spectrum` and the
-messages and client of `dev.horizon.spectrum.openfga.v1`:
+On the module path, Cloudeko OpenFGA is the module `dev.cloudeko.openfga`. It exports `dev.cloudeko.openfga` and the
+messages and client of `dev.cloudeko.openfga.openfga.v1`:
 
 ```java
 module com.example.app {
-  requires dev.horizon.spectrum;
-  requires dev.horizon.cinder.postgres;
+  requires dev.cloudeko.openfga;
+  requires dev.cloudeko.data.postgres;
   requires io.vertx.grpc.eventbus;
   requires io.vertx.sql.client.pg;
 }
 ```
 
 The JAR contains cel-java, protoc-gen-validate, RE2/J and the Google API annotations under
-`dev.horizon.spectrum.shaded`, so they need no modules of their own.
+`dev.cloudeko.openfga.shaded`, so they need no modules of their own.
 
 ## 2. Create the tables
 
-Run the migrations of Spectrum with their own history table:
+Run the migrations of Cloudeko OpenFGA with their own history table:
 
 ```java
 Flyway.configure()
     .dataSource("jdbc:postgresql://localhost:5432/app", "app", "secret")
-    .locations("classpath:spectrum/migration/**/postgresql")
-    .table("spectrum_schema_history")
+    .locations("classpath:cloudeko/openfga/migration/**/postgresql")
+    .table("openfga_schema_history")
     .baselineOnMigrate(true)
     .load()
     .migrate();
@@ -138,8 +138,8 @@ server.addService(OpenFgaService.create(vertx, pool, new PostgresDriver()));
 
 ## Next steps
 
-- [Switch to an OpenFGA server](how-to/switch-to-an-openfga-server.md) when the application outgrows Spectrum.
+- [Switch to an OpenFGA server](how-to/switch-to-an-openfga-server.md) when the application outgrows Cloudeko OpenFGA.
 - [Serve the service](how-to/serve-the-service.md) to gRPC clients over the network.
 - [Conditions](concepts/conditions.md) add CEL expressions to tuples.
-- [OpenFGA compatibility](reference/openfga-compatibility.md) lists what Spectrum does as OpenFGA does, and what it
+- [OpenFGA compatibility](reference/openfga-compatibility.md) lists what Cloudeko OpenFGA does as OpenFGA does, and what it
   does not.

@@ -7,7 +7,7 @@ service, and the generated `OpenFGAServiceGrpcClient` calls either.
 ## Before you begin
 
 - Create the tables. For more information, refer to [Create the tables](create-the-tables.md).
-- Create a Vert.x pool of your database, and the Cinder driver that matches it. For more information, refer to
+- Create a Vert.x pool of your database, and the Cloudeko Data driver that matches it. For more information, refer to
   [Databases](../reference/databases.md).
 
 ## Serve the service over the event bus

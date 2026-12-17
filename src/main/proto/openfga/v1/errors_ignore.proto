@@ -4,7 +4,7 @@ package openfga.v1;
 
 option java_multiple_files = true;
 option java_outer_classname = "ErrorsIgnoreProto";
-option java_package = "dev.horizon.spectrum.openfga.v1";
+option java_package = "dev.cloudeko.openfga.openfga.v1";
 
 import "protoc-gen-openapiv2/options/annotations.proto";
 

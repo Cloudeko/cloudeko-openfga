@@ -1,11 +1,11 @@
 # Tables
 
-The tables follow the SQL schema of OpenFGA, with the prefix `spectrum_` on their names. The column names are those of
+The tables follow the SQL schema of OpenFGA, with the prefix `openfga_` on their names. The column names are those of
 OpenFGA's PostgreSQL schema, and the lengths of text columns are those of its MySQL schema. The messages in
-`spectrum/v1/schema.proto` define the tables, and [Leadseal](https://github.com/zZHorizonZz/leadseal) generates their
+`cloudeko/openfga/v1/schema.proto` define the tables, and [Cloudeko Schema](https://github.com/cloudeko/cloudeko-schema) generates their
 migrations.
 
-## spectrum_store
+## openfga_store
 
 | Column       | Type      | Description                                        |
 | ------------ | --------- | -------------------------------------------------- |
@@ -18,7 +18,7 @@ migrations.
 The database writes the times: `created_at` and `updated_at` default to the time of the insert, and the rewrite of
 `updated_at` sets it to the time of each update.
 
-## spectrum_authorization_model
+## openfga_authorization_model
 
 | Column                   | Type     | Description                                                     |
 | ------------------------ | -------- | --------------------------------------------------------------- |
@@ -29,10 +29,10 @@ The database writes the times: `created_at` and `updated_at` default to the time
 
 The primary key is `store` and `authorization_model_id`. OpenFGA's table also has the columns `type` and
 `type_definition`, for models of a row per type definition. OpenFGA writes each new model as one row with
-`serialized_protobuf`, so Spectrum keeps only that. A model never changes, so the trigger `refuse_update` refuses an
+`serialized_protobuf`, so Cloudeko OpenFGA keeps only that. A model never changes, so the trigger `refuse_update` refuses an
 update of a row.
 
-## spectrum_tuple
+## openfga_tuple
 
 | Column              | Type      | Description                                                            |
 | ------------------- | --------- | ---------------------------------------------------------------------- |
@@ -47,16 +47,16 @@ update of a row.
 | `condition_context` | Bytes     | The context of the condition, as a serialized `google.protobuf.Struct` |
 | `inserted_at`       | Timestamp | The time of the write                                                  |
 
-The primary key is `id`. The unique index `ux_spectrum_tuple_key` holds `store`, `object_type`, `object_id`, `relation`
-and `_user`, which are OpenFGA's primary key, and `ix_spectrum_tuple_user_lookup` holds `store`, `_user`, `relation`,
+The primary key is `id`. The unique index `ux_openfga_tuple_key` holds `store`, `object_type`, `object_id`, `relation`
+and `_user`, which are OpenFGA's primary key, and `ix_openfga_tuple_user_lookup` holds `store`, `_user`, `relation`,
 `object_type` and `object_id` for lists from a user. OpenFGA's tuple table has a ULID of each tuple in place of `id`;
-Read pages by `id`. OpenFGA also has partial indexes by `user_type`, which MariaDB cannot create, so Spectrum leaves them out.
+Read pages by `id`. OpenFGA also has partial indexes by `user_type`, which MariaDB cannot create, so Cloudeko OpenFGA leaves them out.
 
 The triggers of the table keep the changelog: `record_write` writes the change of each insert, and `record_delete` the
 change of each delete, in the transaction of the write. `refuse_update` refuses an update, because a tuple changes by a
 delete and a write, which the changelog records.
 
-## spectrum_changelog
+## openfga_changelog
 
 | Column              | Type      | Description                                                       |
 | ------------------- | --------- | ----------------------------------------------------------------- |
@@ -71,12 +71,12 @@ delete and a write, which the changelog records.
 | `operation`         | Integer   | `0` for a write, `1` for a delete, as `openfga.v1.TupleOperation` |
 | `inserted_at`       | Timestamp | The time of the change                                            |
 
-The primary key is `id`, and the index `ix_spectrum_changelog_store` holds `store` and `id`. OpenFGA's changelog has a
-ULID of each change in place of `id`. The triggers of `spectrum_tuple` write the rows, and a database cannot make a
+The primary key is `id`, and the index `ix_openfga_changelog_store` holds `store` and `id`. OpenFGA's changelog has a
+ULID of each change in place of `id`. The triggers of `openfga_tuple` write the rows, and a database cannot make a
 ULID, so it numbers the changes instead. A write runs one statement for each tuple, so the numbers follow the order of
 the request on every database. ReadChanges pages by `id`, and reads the changes after a start time by `inserted_at`.
 
-## spectrum_assertion
+## openfga_assertion
 
 | Column                   | Type     | Description                                                |
 | ------------------------ | -------- | ---------------------------------------------------------- |

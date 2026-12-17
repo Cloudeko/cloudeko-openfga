@@ -6,22 +6,22 @@
       <password>${env.MAVEN_TOKEN}</password>
     </server>
     <server>
-      <id>github-aquery</id>
+      <id>github-cloudeko-aip</id>
       <username>${env.MAVEN_USERNAME}</username>
       <password>${env.MAVEN_TOKEN}</password>
     </server>
     <server>
-      <id>github-basepoint</id>
+      <id>github-cloudeko-database</id>
       <username>${env.MAVEN_USERNAME}</username>
       <password>${env.MAVEN_TOKEN}</password>
     </server>
     <server>
-      <id>github-leadseal</id>
+      <id>github-cloudeko-schema</id>
       <username>${env.MAVEN_USERNAME}</username>
       <password>${env.MAVEN_TOKEN}</password>
     </server>
     <server>
-      <id>github-cinder</id>
+      <id>github-cloudeko-data</id>
       <username>${env.MAVEN_USERNAME}</username>
       <password>${env.MAVEN_TOKEN}</password>
     </server>

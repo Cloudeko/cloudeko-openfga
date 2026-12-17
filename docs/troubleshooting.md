@@ -1,4 +1,4 @@
-# Troubleshooting Spectrum
+# Troubleshooting Cloudeko OpenFGA
 
 ## A call fails with INVALID_ARGUMENT
 
@@ -24,7 +24,7 @@ write again.
 ## A call fails with INTERNAL
 
 The service did not expect the failure, such as a lost connection to the database. The status gives no details. The
-log of the service has them, under the logger `dev.horizon.spectrum.handler.OpenFgaHandler`.
+log of the service has them, under the logger `dev.cloudeko.openfga.handler.OpenFgaHandler`.
 
 ## ListObjects or ListUsers gives fewer results than expected
 

@@ -2,13 +2,13 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>dev.horizon</groupId>
-  <artifactId>spectrum</artifactId>
-  <version>0.3.1-SNAPSHOT</version>
+  <groupId>dev.cloudeko</groupId>
+  <artifactId>cloudeko-openfga</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
 
-  <name>Spectrum</name>
+  <name>Cloudeko OpenFGA</name>
   <description>The OpenFGA service on Vert.x and your own SQL database.</description>
-  <url>https://github.com/zZHorizonZz/spectrum</url>
+  <url>https://github.com/cloudeko/cloudeko-openfga</url>
 
   <licenses>
     <license>
@@ -18,9 +18,9 @@
   </licenses>
 
   <scm>
-    <connection>scm:git:https://github.com/zZHorizonZz/spectrum.git</connection>
-    <developerConnection>scm:git:git@github.com:zZHorizonZz/spectrum.git</developerConnection>
-    <url>https://github.com/zZHorizonZz/spectrum</url>
+    <connection>scm:git:https://github.com/cloudeko/cloudeko-openfga.git</connection>
+    <developerConnection>scm:git:git@github.com:cloudeko/cloudeko-openfga.git</developerConnection>
+    <url>https://github.com/cloudeko/cloudeko-openfga</url>
     <tag>HEAD</tag>
   </scm>
 
@@ -28,12 +28,12 @@
     <repository>
       <id>github</id>
       <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/zZHorizonZz/spectrum</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-openfga</url>
     </repository>
     <snapshotRepository>
       <id>github</id>
       <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/zZHorizonZz/spectrum</url>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-openfga</url>
     </snapshotRepository>
   </distributionManagement>
 
@@ -42,13 +42,13 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <maven.compiler.release>25</maven.compiler.release>
 
-    <spectrum.migrations>${project.basedir}/src/main/resources/spectrum/migration</spectrum.migrations>
+    <cloudeko.openfga.migrations>${project.basedir}/src/main/resources/cloudeko/openfga/migration</cloudeko.openfga.migrations>
 
     <openfga-language.version>0.2.1</openfga-language.version>
-    <aquery.version>0.4.0</aquery.version>
-    <basepoint.version>0.4.1</basepoint.version>
-    <cinder.version>0.6.0</cinder.version>
-    <leadseal.version>0.3.1</leadseal.version>
+    <cloudeko-aip.version>0.1.0</cloudeko-aip.version>
+    <cloudeko-database.version>0.1.0</cloudeko-database.version>
+    <cloudeko-data.version>0.1.0</cloudeko-data.version>
+    <cloudeko-schema.version>0.1.0</cloudeko-schema.version>
     <vertx.version>5.2.1</vertx.version>
     <protobuf.version>4.36.2</protobuf.version>
     <google-common-protos.version>2.76.0</google-common-protos.version>
@@ -95,55 +95,55 @@
 
   <repositories>
     <repository>
-      <id>github-aquery</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/aquery</url>
+      <id>github-cloudeko-aip</id>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-aip</url>
     </repository>
     <repository>
-      <id>github-basepoint</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/basepoint</url>
+      <id>github-cloudeko-database</id>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-database</url>
     </repository>
     <repository>
-      <id>github-leadseal</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/leadseal</url>
+      <id>github-cloudeko-schema</id>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-schema</url>
     </repository>
     <repository>
-      <id>github-cinder</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/cinder</url>
+      <id>github-cloudeko-data</id>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-data</url>
     </repository>
   </repositories>
 
   <pluginRepositories>
     <pluginRepository>
-      <id>github-leadseal</id>
-      <url>https://maven.pkg.github.com/zZHorizonZz/leadseal</url>
+      <id>github-cloudeko-schema</id>
+      <url>https://maven.pkg.github.com/cloudeko/cloudeko-schema</url>
     </pluginRepository>
   </pluginRepositories>
 
   <dependencies>
     <dependency>
-      <groupId>dev.horizon</groupId>
-      <artifactId>basepoint-dialect</artifactId>
-      <version>${basepoint.version}</version>
+      <groupId>dev.cloudeko</groupId>
+      <artifactId>cloudeko-database-dialect</artifactId>
+      <version>${cloudeko-database.version}</version>
     </dependency>
     <dependency>
-      <groupId>dev.horizon</groupId>
-      <artifactId>aquery-api</artifactId>
-      <version>${aquery.version}</version>
+      <groupId>dev.cloudeko</groupId>
+      <artifactId>cloudeko-aip-api</artifactId>
+      <version>${cloudeko-aip.version}</version>
     </dependency>
     <dependency>
-      <groupId>dev.horizon</groupId>
-      <artifactId>leadseal-protobuf</artifactId>
-      <version>${leadseal.version}</version>
+      <groupId>dev.cloudeko</groupId>
+      <artifactId>cloudeko-schema-protobuf</artifactId>
+      <version>${cloudeko-schema.version}</version>
     </dependency>
     <dependency>
-      <groupId>dev.horizon</groupId>
-      <artifactId>cinder-database</artifactId>
-      <version>${cinder.version}</version>
+      <groupId>dev.cloudeko</groupId>
+      <artifactId>cloudeko-data</artifactId>
+      <version>${cloudeko-data.version}</version>
     </dependency>
     <dependency>
-      <groupId>dev.horizon</groupId>
-      <artifactId>cinder-extension-protobuf</artifactId>
-      <version>${cinder.version}</version>
+      <groupId>dev.cloudeko</groupId>
+      <artifactId>cloudeko-data-extension-protobuf</artifactId>
+      <version>${cloudeko-data.version}</version>
     </dependency>
     <dependency>
       <groupId>com.google.protobuf</groupId>
@@ -211,27 +211,27 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>dev.horizon</groupId>
-      <artifactId>cinder-database-postgres</artifactId>
-      <version>${cinder.version}</version>
+      <groupId>dev.cloudeko</groupId>
+      <artifactId>cloudeko-data-postgres</artifactId>
+      <version>${cloudeko-data.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>dev.horizon</groupId>
-      <artifactId>cinder-database-mariadb</artifactId>
-      <version>${cinder.version}</version>
+      <groupId>dev.cloudeko</groupId>
+      <artifactId>cloudeko-data-mariadb</artifactId>
+      <version>${cloudeko-data.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>dev.horizon</groupId>
-      <artifactId>cinder-database-sqlserver</artifactId>
-      <version>${cinder.version}</version>
+      <groupId>dev.cloudeko</groupId>
+      <artifactId>cloudeko-data-sqlserver</artifactId>
+      <version>${cloudeko-data.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>dev.horizon</groupId>
-      <artifactId>cinder-database-sqlite</artifactId>
-      <version>${cinder.version}</version>
+      <groupId>dev.cloudeko</groupId>
+      <artifactId>cloudeko-data-sqlite</artifactId>
+      <version>${cloudeko-data.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -346,7 +346,7 @@
           <release>${maven.compiler.release}</release>
           <compilerArgs>
             <arg>--add-reads</arg>
-            <arg>dev.horizon.spectrum=ALL-UNNAMED</arg>
+            <arg>dev.cloudeko.openfga=ALL-UNNAMED</arg>
           </compilerArgs>
         </configuration>
       </plugin>
@@ -401,11 +401,11 @@
               </sourceDirectories>
               <plugins>
                 <plugin kind="jvm-maven">
-                  <groupId>dev.horizon</groupId>
-                  <artifactId>leadseal-protoc</artifactId>
-                  <version>${leadseal.version}</version>
-                  <options>migrations=${spectrum.migrations},prefix=spectrum_,dialect=postgresql,dialect=mariadb,dialect=sqlserver,dialect=sqlite</options>
-                  <outputDirectory>${spectrum.migrations}</outputDirectory>
+                  <groupId>dev.cloudeko</groupId>
+                  <artifactId>cloudeko-schema-protoc</artifactId>
+                  <version>${cloudeko-schema.version}</version>
+                  <options>migrations=${cloudeko.openfga.migrations},prefix=openfga_,dialect=postgresql,dialect=mariadb,dialect=sqlserver,dialect=sqlite</options>
+                  <outputDirectory>${cloudeko.openfga.migrations}</outputDirectory>
                   <registerAsCompilationRoot>false</registerAsCompilationRoot>
                 </plugin>
               </plugins>
@@ -458,31 +458,31 @@
               <relocations>
                 <relocation>
                   <pattern>dev.cel</pattern>
-                  <shadedPattern>dev.horizon.spectrum.shaded.cel</shadedPattern>
+                  <shadedPattern>dev.cloudeko.openfga.shaded.cel</shadedPattern>
                 </relocation>
                 <relocation>
                   <pattern>cel.parser.internal</pattern>
-                  <shadedPattern>dev.horizon.spectrum.shaded.cel.parser.antlr</shadedPattern>
+                  <shadedPattern>dev.cloudeko.openfga.shaded.cel.parser.antlr</shadedPattern>
                 </relocation>
                 <relocation>
                   <pattern>org.antlr.v4</pattern>
-                  <shadedPattern>dev.horizon.spectrum.shaded.antlr</shadedPattern>
+                  <shadedPattern>dev.cloudeko.openfga.shaded.antlr</shadedPattern>
                 </relocation>
                 <relocation>
                   <pattern>org.threeten.extra</pattern>
-                  <shadedPattern>dev.horizon.spectrum.shaded.threeten</shadedPattern>
+                  <shadedPattern>dev.cloudeko.openfga.shaded.threeten</shadedPattern>
                 </relocation>
                 <relocation>
                   <pattern>io.envoyproxy.pgv</pattern>
-                  <shadedPattern>dev.horizon.spectrum.shaded.pgv</shadedPattern>
+                  <shadedPattern>dev.cloudeko.openfga.shaded.pgv</shadedPattern>
                 </relocation>
                 <relocation>
                   <pattern>com.google.re2j</pattern>
-                  <shadedPattern>dev.horizon.spectrum.shaded.re2j</shadedPattern>
+                  <shadedPattern>dev.cloudeko.openfga.shaded.re2j</shadedPattern>
                 </relocation>
                 <relocation>
                   <pattern>com.google.api</pattern>
-                  <shadedPattern>dev.horizon.spectrum.shaded.google.api</shadedPattern>
+                  <shadedPattern>dev.cloudeko.openfga.shaded.google.api</shadedPattern>
                 </relocation>
               </relocations>
               <transformers>

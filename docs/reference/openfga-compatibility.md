@@ -1,10 +1,10 @@
 # OpenFGA compatibility
 
-Spectrum serves `openfga.v1.OpenFGAService` from the protos of [OpenFGA's API](https://github.com/openfga/api) and
+Cloudeko OpenFGA serves `openfga.v1.OpenFGAService` from the protos of [OpenFGA's API](https://github.com/openfga/api) and
 follows the behavior of the OpenFGA server. Its tests run the conformance cases of OpenFGA's repository, from
 `assets/tests`, against each database. This page lists what is the same and what differs.
 
-Spectrum is for tests and small applications, not a replacement for an OpenFGA server. To move to one, refer to
+Cloudeko OpenFGA is for tests and small applications, not a replacement for an OpenFGA server. To move to one, refer to
 [Switch to an OpenFGA server](../how-to/switch-to-an-openfga-server.md).
 
 ## The same as OpenFGA
@@ -28,7 +28,7 @@ Spectrum is for tests and small applications, not a replacement for an OpenFGA s
 
 ## Different from OpenFGA
 
-| Area                      | OpenFGA                                                      | Spectrum                                                       |
+| Area                      | OpenFGA                                                      | Cloudeko OpenFGA                                                       |
 | ------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------- |
 | HTTP API                  | Serves the HTTP API that the OpenFGA SDKs call               | Serves gRPC only, over the event bus or the network            |
 | Modeling language         | The CLI turns the modeling language into JSON                | Takes models as JSON or protobuf only                          |
@@ -46,7 +46,7 @@ Spectrum is for tests and small applications, not a replacement for an OpenFGA s
 ## Status codes
 
 OpenFGA sends its error code as the gRPC status code, such as `2000` for `validation_error`. Vert.x gRPC sends only
-the standard status codes, so Spectrum sends the standard status of the kind of the code, with OpenFGA's message:
+the standard status codes, so Cloudeko OpenFGA sends the standard status of the kind of the code, with OpenFGA's message:
 
 | OpenFGA error code                                                | gRPC status          |
 | ----------------------------------------------------------------- | -------------------- |
