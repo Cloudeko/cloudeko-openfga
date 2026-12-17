@@ -45,10 +45,10 @@
     <cloudeko.openfga.migrations>${project.basedir}/src/main/resources/cloudeko/openfga/migration</cloudeko.openfga.migrations>
 
     <openfga-language.version>0.3.0</openfga-language.version>
-    <cloudeko-aip.version>0.1.0</cloudeko-aip.version>
-    <cloudeko-database.version>0.1.0</cloudeko-database.version>
-    <cloudeko-data.version>0.1.0</cloudeko-data.version>
-    <cloudeko-schema.version>0.1.0</cloudeko-schema.version>
+    <cloudeko-aip.version>0.1.1</cloudeko-aip.version>
+    <cloudeko-database.version>0.1.1</cloudeko-database.version>
+    <cloudeko-data.version>0.1.1</cloudeko-data.version>
+    <cloudeko-schema.version>0.1.1</cloudeko-schema.version>
     <vertx.version>5.2.1</vertx.version>
     <protobuf.version>4.36.2</protobuf.version>
     <google-common-protos.version>2.84.0</google-common-protos.version>
