@@ -4,7 +4,7 @@
 
   <groupId>dev.cloudeko</groupId>
   <artifactId>cloudeko-openfga</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1-SNAPSHOT</version>
 
   <name>Cloudeko OpenFGA</name>
   <description>The OpenFGA service on Vert.x and your own SQL database.</description>
