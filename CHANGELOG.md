@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/Cloudeko/cloudeko-openfga/compare/v0.1.0...v0.1.1) (2026-12-17)
+
+
+### Dependencies
+
+* use the 0.1.1 releases of cloudeko-aip, cloudeko-database, cloudeko-data, cloudeko-schema ([#13](https://github.com/Cloudeko/cloudeko-openfga/issues/13)) ([ba49fbd](https://github.com/Cloudeko/cloudeko-openfga/commit/ba49fbd484785c442458b98b14c0a1c4b4c6164a))
+
 ## 0.1.0 (2026-12-17)
 
 

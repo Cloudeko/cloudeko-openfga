@@ -18,7 +18,7 @@ Add Cloudeko OpenFGA, the Cloudeko Data driver and Vert.x client of your databas
 <dependency>
   <groupId>dev.cloudeko</groupId>
   <artifactId>cloudeko-openfga</artifactId>
-  <version>0.1.1-SNAPSHOT</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 <!-- x-release-please-end -->
