@@ -98,6 +98,12 @@ For example:
 mvn verify -Dcloudeko.openfga.test.mariadb.image=mariadb:11.4
 ```
 
+To test the oldest version of each server that Cloudeko OpenFGA supports, run:
+
+```sh
+mvn verify -Poldest-databases
+```
+
 ## Resources
 
 - [OpenFGA](https://github.com/openfga/openfga), whose code and behavior Cloudeko OpenFGA follows

@@ -2,6 +2,13 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
+  <parent>
+    <groupId>dev.cloudeko</groupId>
+    <artifactId>cloudeko-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath/>
+  </parent>
+
   <groupId>dev.cloudeko</groupId>
   <artifactId>cloudeko-openfga</artifactId>
   <version>0.1.2-SNAPSHOT</version>
@@ -24,24 +31,8 @@
     <tag>HEAD</tag>
   </scm>
 
-  <distributionManagement>
-    <repository>
-      <id>github</id>
-      <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-openfga</url>
-    </repository>
-    <snapshotRepository>
-      <id>github</id>
-      <name>GitHub Packages</name>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-openfga</url>
-    </snapshotRepository>
-  </distributionManagement>
-
   <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <maven.compiler.release>25</maven.compiler.release>
-
+    <github.repository>cloudeko-openfga</github.repository>
     <cloudeko.openfga.migrations>${project.basedir}/src/main/resources/cloudeko/openfga/migration</cloudeko.openfga.migrations>
 
     <openfga-language.version>0.3.0</openfga-language.version>
@@ -49,75 +40,18 @@
     <cloudeko-database.version>0.1.1</cloudeko-database.version>
     <cloudeko-data.version>0.1.1</cloudeko-data.version>
     <cloudeko-schema.version>0.1.1</cloudeko-schema.version>
-    <vertx.version>5.2.1</vertx.version>
-    <protobuf.version>4.36.2</protobuf.version>
-    <google-common-protos.version>2.84.0</google-common-protos.version>
     <pgv.version>1.3.3</pgv.version>
-    <cel.version>0.15.0</cel.version>
     <guava.version>33.8.0-jre</guava.version>
-
     <flyway.version>13.14.0</flyway.version>
-    <testcontainers.version>2.0.5</testcontainers.version>
-    <postgresql.version>42.7.15</postgresql.version>
-    <mariadb-client.version>4.0.0</mariadb-client.version>
-    <mssql-jdbc.version>13.6.3.jre11</mssql-jdbc.version>
-    <sqlite-jdbc.version>3.55.0.0</sqlite-jdbc.version>
-
-    <junit.version>6.1.3</junit.version>
-    <assertj.version>3.27.7</assertj.version>
   </properties>
-
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>io.vertx</groupId>
-        <artifactId>vertx-dependencies</artifactId>
-        <version>${vertx.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.testcontainers</groupId>
-        <artifactId>testcontainers-bom</artifactId>
-        <version>${testcontainers.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.junit</groupId>
-        <artifactId>junit-bom</artifactId>
-        <version>${junit.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
 
   <repositories>
     <repository>
-      <id>github-cloudeko-aip</id>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-aip</url>
-    </repository>
-    <repository>
-      <id>github-cloudeko-database</id>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-database</url>
-    </repository>
-    <repository>
-      <id>github-cloudeko-schema</id>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-schema</url>
-    </repository>
-    <repository>
-      <id>github-cloudeko-data</id>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-data</url>
+      <id>github</id>
+      <name>GitHub Packages</name>
+      <url>https://maven.pkg.github.com/cloudeko/*</url>
     </repository>
   </repositories>
-
-  <pluginRepositories>
-    <pluginRepository>
-      <id>github-cloudeko-schema</id>
-      <url>https://maven.pkg.github.com/cloudeko/cloudeko-schema</url>
-    </pluginRepository>
-  </pluginRepositories>
 
   <dependencies>
     <dependency>
@@ -148,17 +82,14 @@
     <dependency>
       <groupId>com.google.protobuf</groupId>
       <artifactId>protobuf-java</artifactId>
-      <version>${protobuf.version}</version>
     </dependency>
     <dependency>
       <groupId>com.google.protobuf</groupId>
       <artifactId>protobuf-java-util</artifactId>
-      <version>${protobuf.version}</version>
     </dependency>
     <dependency>
       <groupId>com.google.api.grpc</groupId>
       <artifactId>proto-google-common-protos</artifactId>
-      <version>${google-common-protos.version}</version>
     </dependency>
     <dependency>
       <groupId>build.buf.protoc-gen-validate</groupId>
@@ -174,7 +105,6 @@
     <dependency>
       <groupId>dev.cel</groupId>
       <artifactId>cel</artifactId>
-      <version>${cel.version}</version>
       <exclusions>
         <exclusion>
           <groupId>org.yaml</groupId>
@@ -296,25 +226,21 @@
     <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
-      <version>${postgresql.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.mariadb.jdbc</groupId>
       <artifactId>mariadb-java-client</artifactId>
-      <version>${mariadb-client.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>com.microsoft.sqlserver</groupId>
       <artifactId>mssql-jdbc</artifactId>
-      <version>${mssql-jdbc.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.xerial</groupId>
       <artifactId>sqlite-jdbc</artifactId>
-      <version>${sqlite-jdbc.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -325,7 +251,6 @@
     <dependency>
       <groupId>org.assertj</groupId>
       <artifactId>assertj-core</artifactId>
-      <version>${assertj.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -341,9 +266,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.16.0</version>
         <configuration>
-          <release>${maven.compiler.release}</release>
           <compilerArgs>
             <arg>--add-reads</arg>
             <arg>dev.cloudeko.openfga=ALL-UNNAMED</arg>
@@ -352,8 +275,17 @@
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <configuration>
+          <additionalOptions>
+            <additionalOption>--add-reads</additionalOption>
+            <additionalOption>dev.cloudeko.openfga=ALL-UNNAMED</additionalOption>
+          </additionalOptions>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.7.0</version>
         <configuration>
           <useModulePath>false</useModulePath>
         </configuration>
@@ -361,10 +293,6 @@
       <plugin>
         <groupId>io.github.ascopes</groupId>
         <artifactId>protobuf-maven-plugin</artifactId>
-        <version>5.1.13</version>
-        <configuration>
-          <protoc>${protobuf.version}</protoc>
-        </configuration>
         <executions>
           <execution>
             <id>openfga</id>
@@ -416,7 +344,6 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>
-        <version>3.6.2</version>
         <executions>
           <execution>
             <phase>package</phase>
@@ -515,32 +442,31 @@
       <plugin>
         <groupId>com.diffplug.spotless</groupId>
         <artifactId>spotless-maven-plugin</artifactId>
-        <version>3.12.0</version>
-        <configuration>
-          <java>
-            <includes>
-              <include>src/main/java/**/*.java</include>
-              <include>src/test/java/**/*.java</include>
-            </includes>
-            <eclipse>
-              <file>${project.basedir}/eclipse-format.xml</file>
-            </eclipse>
-            <importOrder/>
-            <removeUnusedImports/>
-            <trimTrailingWhitespace/>
-            <endWithNewline/>
-          </java>
-        </configuration>
-        <executions>
-          <execution>
-            <id>check-formatting</id>
-            <goals>
-              <goal>check</goal>
-            </goals>
-            <phase>validate</phase>
-          </execution>
-        </executions>
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- The oldest version of each server that Cloudeko OpenFGA supports. Without this profile, the tests use the newest. -->
+    <profile>
+      <id>oldest-databases</id>
+      <build>
+        <pluginManagement>
+          <plugins>
+            <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-surefire-plugin</artifactId>
+              <configuration>
+                <systemPropertyVariables>
+                  <cloudeko.openfga.test.postgres.image>postgres:13-alpine</cloudeko.openfga.test.postgres.image>
+                  <cloudeko.openfga.test.mariadb.image>mariadb:11.4</cloudeko.openfga.test.mariadb.image>
+                  <cloudeko.openfga.test.sqlserver.image>mcr.microsoft.com/mssql/server:2017-latest</cloudeko.openfga.test.sqlserver.image>
+                </systemPropertyVariables>
+              </configuration>
+            </plugin>
+          </plugins>
+        </pluginManagement>
+      </build>
+    </profile>
+  </profiles>
 </project>
