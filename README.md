@@ -50,7 +50,7 @@ Java 25 and Vert.x 5. It is the Java module `dev.cloudeko.openfga`.
 <dependency>
   <groupId>dev.cloudeko</groupId>
   <artifactId>cloudeko-openfga</artifactId>
-  <version>0.1.2</version>
+  <version>0.1.3-SNAPSHOT</version>
 </dependency>
 ```
 <!-- x-release-please-end -->
