@@ -13,15 +13,15 @@ an authorization model and a tuple, and check a relation.
 
 Add Cloudeko OpenFGA, the Cloudeko Data driver and Vert.x client of your database, and the Vert.x gRPC event bus:
 
-<!-- x-release-please-start-version -->
+<!-- x-release-please-released-start-version -->
 ```xml
 <dependency>
   <groupId>dev.cloudeko</groupId>
   <artifactId>cloudeko-openfga</artifactId>
-  <version>0.1.3-SNAPSHOT</version>
+  <version>0.1.2</version>
 </dependency>
 ```
-<!-- x-release-please-end -->
+<!-- x-release-please-released-end -->
 
 ```xml
 <dependency>

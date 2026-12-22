@@ -45,15 +45,15 @@ server when it needs one: point the client at the server, and move the data. For
 To serve the service and check your first relation, refer to [Get started](docs/get-started.md). Cloudeko OpenFGA requires
 Java 25 and Vert.x 5. It is the Java module `dev.cloudeko.openfga`.
 
-<!-- x-release-please-start-version -->
+<!-- x-release-please-released-start-version -->
 ```xml
 <dependency>
   <groupId>dev.cloudeko</groupId>
   <artifactId>cloudeko-openfga</artifactId>
-  <version>0.1.3-SNAPSHOT</version>
+  <version>0.1.2</version>
 </dependency>
 ```
-<!-- x-release-please-end -->
+<!-- x-release-please-released-end -->
 
 ## Documentation
 
