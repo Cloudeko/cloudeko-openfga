@@ -36,7 +36,7 @@
     <cloudeko.openfga.migrations>${project.basedir}/src/main/resources/cloudeko/openfga/migration</cloudeko.openfga.migrations>
 
     <openfga-language.version>0.3.0</openfga-language.version>
-    <cloudeko-aip.version>0.1.1</cloudeko-aip.version>
+    <cloudeko-aip.version>0.1.2</cloudeko-aip.version>
     <cloudeko-database.version>0.1.1</cloudeko-database.version>
     <cloudeko-data.version>0.1.1</cloudeko-data.version>
     <cloudeko-schema.version>0.1.1</cloudeko-schema.version>
