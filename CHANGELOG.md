@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/Cloudeko/cloudeko-openfga/compare/v0.1.2...v0.1.3) (2026-12-24)
+
+
+### Fixes
+
+* a native image can run the service ([b6731db](https://github.com/Cloudeko/cloudeko-openfga/commit/b6731dbbc6bad5adfe63572ceb7760483790bc8f))
+
 ## [0.1.2](https://github.com/Cloudeko/cloudeko-openfga/compare/v0.1.1...v0.1.2) (2026-12-19)
 
 
