@@ -1,0 +1,341 @@
+{
+  "reflection": [
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.AssertionTupleKeyValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.AssertionValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.AssertionsValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.AuthorizationModelValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.BatchCheckItemValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.BatchCheckRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.BatchCheckResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.BatchCheckSingleResultValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.CheckErrorValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.CheckRequestTupleKeyValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.CheckRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.CheckResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ComputedUsersetValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ConditionMetadataValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ConditionParamTypeRefValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ConditionValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ContextualTupleKeysValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.CreateStoreRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.CreateStoreResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.DeleteStoreRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.DeleteStoreResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.DifferenceValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.DirectUsersetValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ExpandRequestTupleKeyValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ExpandRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ExpandResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.GetStoreRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.GetStoreResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ListObjectsRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ListObjectsResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ListStoresRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ListStoresResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ListUsersRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ListUsersResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.MetadataValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ObjectRelationValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ObjectValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadAssertionsRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadAssertionsResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadAuthorizationModelRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadAuthorizationModelResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadAuthorizationModelsRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadAuthorizationModelsResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadChangesRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadChangesResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadRequestTupleKeyValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.ReadResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.RelationMetadataValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.RelationReferenceValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.RelationTypeInfoValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.RelationValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.RelationshipConditionValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.SourceInfoValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.StoreValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.StreamedListObjectsRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.StreamedListObjectsResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.TupleChangeValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.TupleKeyValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.TupleKeyWithoutConditionValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.TupleKeysValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.TupleToUsersetValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.TupleValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.TypeDefinitionValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.TypedWildcardValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.UpdateStoreRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.UpdateStoreResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.UserTypeFilterValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.UserValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.UsersetTreeValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.UsersetUserValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.UsersetValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.UsersetsValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.WildcardValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.WriteAssertionsRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.WriteAssertionsResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.WriteAuthorizationModelRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.WriteAuthorizationModelResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.WriteRequestDeletesValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.WriteRequestValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.WriteRequestWritesValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.openfga.v1.WriteResponseValidator",
+      "allPublicMethods": true
+    },
+    {
+      "type": "dev.cloudeko.openfga.shaded.google.api.FieldBehavior",
+      "allPublicMethods": true
+    }
+  ],
+  "resources": [
+    {
+      "glob": "cloudeko/openfga/migration/*/*/*.sql"
+    }
+  ]
+}
