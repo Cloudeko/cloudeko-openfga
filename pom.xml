@@ -42,7 +42,7 @@
     <cloudeko-schema.version>0.1.5</cloudeko-schema.version>
     <pgv.version>1.3.4</pgv.version>
     <guava.version>33.8.0-jre</guava.version>
-    <flyway.version>13.14.0</flyway.version>
+    <flyway.version>13.15.0</flyway.version>
   </properties>
 
   <repositories>
