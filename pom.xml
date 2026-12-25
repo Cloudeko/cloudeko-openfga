@@ -38,7 +38,7 @@
     <openfga-language.version>0.3.0</openfga-language.version>
     <cloudeko-aip.version>0.1.1</cloudeko-aip.version>
     <cloudeko-database.version>0.1.1</cloudeko-database.version>
-    <cloudeko-data.version>0.1.1</cloudeko-data.version>
+    <cloudeko-data.version>0.1.3</cloudeko-data.version>
     <cloudeko-schema.version>0.1.5</cloudeko-schema.version>
     <pgv.version>1.3.4</pgv.version>
     <guava.version>33.8.0-jre</guava.version>
